@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OMAR OUAARAB – Kfz-Mechatroniker</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white:  #ffffff;
+    --off:    #f0f4f9;
+    --light:  #dde6f0;
+    --border: #b8ccdf;
+    --bd2:    #7a9cbf;
+    --mid:    #5a7fa0;
+    --dark:   #1e3a5f;
+    --black:  #0d2137;
+    --blue:   #1a5fa8;
+    --blue2:  #1349861a;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--white); color: var(--black);
+    font-family: 'DM Sans', sans-serif; font-weight: 300;
+    line-height: 1.75; overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 3rem;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(14px);
+    border-bottom: 2px solid var(--blue);
+  }
+  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.25rem; letter-spacing: 0.18em; color: var(--blue); }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.63rem;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--mid); text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blue); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; padding: 8rem 3rem 5rem;
+    position: relative; overflow: hidden; background: var(--white);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 59px, var(--border) 60px),
+      repeating-linear-gradient(90deg, transparent, transparent 59px, var(--border) 60px);
+    opacity: 0.45;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.67rem;
+    letter-spacing: 0.22em; text-transform: uppercase; color: var(--mid);
+    margin-bottom: 1.3rem; display: flex; align-items: center; gap: 0.8rem;
+  }
+  .eyebrow::before { content: ''; display: inline-block; width: 2rem; height: 1px; background: var(--bd2); }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4.2rem, 7vw, 7.8rem);
+    line-height: 0.9; letter-spacing: 0.025em; margin-bottom: 1.6rem; color: var(--dark);
+  }
+  h1 .hollow { display: block; -webkit-text-stroke: 2px var(--blue); color: transparent; }
+  .hero-desc { max-width: 42ch; color: var(--dark); font-size: 0.97rem; margin-bottom: 2.5rem; line-height: 1.8; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 0.7rem;
+    padding: 0.85rem 2rem; background: var(--blue); color: var(--white);
+    font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none;
+    border: 1.5px solid var(--blue); transition: background 0.2s, color 0.2s, transform 0.2s;
+  }
+  .cta:hover { background: var(--white); color: var(--blue); transform: translateY(-2px); }
+  .hero-cards {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; padding-left: 4rem;
+  }
+  .hcard {
+    border: 2px solid var(--blue); padding: 1.8rem 1.4rem; background: var(--white);
+    position: relative; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .hcard::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px; background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform 0.35s;
+  }
+  .hcard:hover::after { transform: scaleX(1); }
+  .hcard:hover { transform: translateY(-3px); box-shadow: 0 6px 22px rgba(0,0,0,0.08); }
+  .hnum { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--blue); line-height: 1; }
+  .hlbl { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); margin-top: 0.35rem; }
+
+  /* SECTION SHARED */
+  section { padding: 6rem 3rem; }
+  .slabel {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.63rem;
+    letter-spacing: 0.24em; text-transform: uppercase; color: var(--mid);
+    margin-bottom: 0.65rem; display: flex; align-items: center; gap: 0.8rem;
+  }
+  .slabel::before { content: ''; display: inline-block; width: 1.4rem; height: 1px; background: var(--bd2); }
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.4rem, 3.8vw, 3.8rem);
+    letter-spacing: 0.04em; line-height: 1; margin-bottom: 3rem; color: var(--dark);
+  }
+  hr.div { border: none; border-top: 2px solid var(--blue); }
+
+  /* ÜBER MICH */
+  #about { background: var(--dark); color: var(--white); }
+  #about .slabel { color: var(--bd2); }
+  #about .slabel::before { background: var(--bd2); }
+  #about h2 { color: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 5vw, 5.5rem); line-height: 0.9; letter-spacing: 0.02em; color: var(--white); margin-bottom: 1.8rem;
+  }
+  .about-name .hw { display: block; -webkit-text-stroke: 2px rgba(255,255,255,0.5); color: transparent; }
+  .about-bio { color: rgba(255,255,255,0.72); font-size: 0.97rem; line-height: 1.85; margin-bottom: 1.2rem; }
+  .about-bio strong { color: #7ec8f0; font-weight: 500; }
+  .stren-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.25rem; letter-spacing: 0.06em;
+    color: #7ec8f0; margin: 2rem 0 0.9rem;
+    padding-bottom: 0.45rem; border-bottom: 1.5px solid rgba(126,200,240,0.3);
+  }
+  .stren-ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .stren-ul li { font-size: 0.87rem; color: rgba(255,255,255,0.68); padding-left: 1.1rem; position: relative; }
+  .stren-ul li::before { content: '→'; position: absolute; left: 0; color: rgba(255,255,255,0.3); font-size: 0.73rem; top: 0.06rem; }
+  .fact-list { display: flex; flex-direction: column; }
+  .fact-row { display: flex; gap: 1.4rem; padding: 0.85rem 0; border-bottom: 1px solid rgba(255,255,255,0.09); align-items: baseline; }
+  .fkey { font-family: 'JetBrains Mono', monospace; font-size: 0.61rem; letter-spacing: 0.13em; text-transform: uppercase; color: rgba(255,255,255,0.38); min-width: 8.5rem; flex-shrink: 0; }
+  .fval { font-size: 0.9rem; color: rgba(255,255,255,0.82); }
+
+  /* EXPERIENCE */
+  #experience { background: var(--off); }
+  .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .exp-card {
+    background: var(--white); border: 2px solid var(--blue); padding: 2.5rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .exp-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(26,95,168,0.18); }
+  .eco { font-family: 'Bebas Neue', sans-serif; font-size: 1.65rem; letter-spacing: 0.06em; color: var(--blue); }
+  .erole { font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); margin: 0.3rem 0 0.8rem; }
+  .edate { font-family: 'JetBrains Mono', monospace; font-size: 0.61rem; color: var(--dark); background: var(--light); border: 1px solid var(--border); padding: 0.2rem 0.6rem; display: inline-block; margin-bottom: 1.2rem; }
+  .stag { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); border-top: 1.5px solid var(--blue); padding-top: 0.4rem; display: block; margin: 1rem 0 0.45rem; }
+  .eul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+  .eul li { font-size: 0.85rem; color: var(--dark); padding-left: 1.1rem; position: relative; }
+  .eul li::before { content: '→'; position: absolute; left: 0; color: var(--bd2); font-size: 0.72rem; top: 0.07rem; }
+
+  /* SKILLS */
+  #skills { background: var(--white); }
+  .sk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+  .skb { border: 2px solid var(--blue); padding: 2rem; transition: border-color 0.3s, box-shadow 0.3s; background: var(--white); }
+  .skb:hover { border-color: var(--blue); box-shadow: 0 4px 16px rgba(26,95,168,0.12); }
+  .skico { width: 1.9rem; height: 1.9rem; margin-bottom: 0.9rem; color: var(--blue); }
+  .skt { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.06em; color: var(--dark); margin-bottom: 0.75rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .tag { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; letter-spacing: 0.07em; text-transform: uppercase; background: var(--off); border: 1px solid var(--border); padding: 0.18rem 0.5rem; color: var(--dark); }
+
+  /* EDUCATION */
+  #education { background: var(--off); }
+  .edu-list { display: flex; flex-direction: column; }
+  .edu-row { display: grid; grid-template-columns: 13rem 1fr; gap: 2rem; padding: 2.5rem 0; border-bottom: 2px solid var(--blue); align-items: start; }
+  .edu-row:first-child { border-top: 2px solid var(--blue); }
+  .ewhen { font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); }
+  .ewhere { font-size: 0.79rem; color: var(--mid); margin-top: 0.3rem; }
+  .edeg { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.04em; line-height: 1.1; color: var(--dark); margin-bottom: 0.45rem; }
+  .edesc { font-size: 0.85rem; color: var(--dark); }
+
+  /* WORLDSKILLS */
+  #worldskills { background: var(--white); }
+  .ws-banner { border: 1.5px solid var(--blue); background: var(--off); padding: 2.5rem 3rem; display: flex; align-items: center; gap: 2.5rem; margin-bottom: 2.5rem; }
+  .wsmed { font-size: 3.2rem; flex-shrink: 0; }
+  .wsttl { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.04em; color: var(--blue); }
+  .wssub { font-size: 0.85rem; color: var(--mid); margin-top: 0.3rem; }
+  .ws-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+  .wscol { border: 2px solid var(--blue); padding: 2rem; background: var(--white); }
+  .wsct { font-family: 'Bebas Neue', sans-serif; font-size: 1.15rem; letter-spacing: 0.06em; color: var(--blue); margin-bottom: 0.9rem; padding-bottom: 0.45rem; border-bottom: 1.5px solid var(--blue); }
+  .wsul { list-style: none; display: flex; flex-direction: column; gap: 0.42rem; }
+  .wsul li { font-size: 0.84rem; color: var(--dark); padding-left: 1.1rem; position: relative; }
+  .wsul li::before { content: '→'; position: absolute; left: 0; color: var(--bd2); font-size: 0.72rem; top: 0.06rem; }
+
+  /* LANGUAGES */
+  #languages { background: var(--off); }
+  .lang-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
+  .lcard { border: 2px solid var(--blue); padding: 2rem 1.4rem; text-align: center; background: var(--white); transition: border-color 0.3s, transform 0.3s; }
+  .lcard:hover { border-color: var(--blue); transform: translateY(-4px); }
+  .lflag { margin-bottom: 0.9rem; }
+  .lflag img { width: 3.2rem; height: auto; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); display: block; margin: 0 auto; }
+  .lname { font-family: 'Bebas Neue', sans-serif; font-size: 1.25rem; letter-spacing: 0.06em; color: var(--black); }
+  .llvl { font-family: 'JetBrains Mono', monospace; font-size: 0.61rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); margin-top: 0.3rem; }
+  .dots { display: flex; justify-content: center; gap: 0.28rem; margin-top: 0.75rem; }
+  .dot { width: 0.42rem; height: 0.42rem; border-radius: 50%; background: var(--border); }
+  .dot.on { background: var(--blue); }
+
+  /* CONTACT */
+  #contact { background: var(--dark); }
+  #contact .slabel { color: var(--bd2); }
+  #contact .slabel::before { background: var(--bd2); }
+  #contact h2 { color: var(--white); }
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .ctagline { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2rem, 3.2vw, 3.3rem); line-height: 1.05; color: var(--white); margin-bottom: 1.2rem; }
+  .csub { color: rgba(255,255,255,0.52); font-size: 0.92rem; line-height: 1.75; }
+  .citems { display: flex; flex-direction: column; gap: 0.9rem; }
+  .crow { display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.6rem; border: 1.5px solid rgba(255,255,255,0.12); text-decoration: none; color: var(--white); transition: border-color 0.3s, background 0.3s; }
+  .crow:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.05); }
+  .cico { font-size: 1rem; flex-shrink: 0; }
+  .ckey { font-family: 'JetBrains Mono', monospace; font-size: 0.59rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.38); margin-bottom: 0.1rem; }
+  .cval { font-family: 'JetBrains Mono', monospace; font-size: 0.77rem; color: var(--white); }
+
+  /* FOOTER */
+  footer {
+    padding: 1.8rem 3rem; border-top: 1.5px solid rgba(255,255,255,0.1);
+    background: var(--dark);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 0.61rem;
+    letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.22);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fu { animation: fadeUp 0.7s ease both; }
+  .fu:nth-child(1) { animation-delay: 0.05s; }
+  .fu:nth-child(2) { animation-delay: 0.12s; }
+  .fu:nth-child(3) { animation-delay: 0.19s; }
+  .fu:nth-child(4) { animation-delay: 0.26s; }
+  .fu.vis { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 0.9rem 1.5rem; }
+    .nav-links { gap: 1.4rem; }
+    #hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; }
+    .hero-cards { padding-left: 0; margin-top: 2.5rem; }
+    .about-grid, .exp-grid, .contact-wrap, .ws-cols { grid-template-columns: 1fr; }
+    .sk-grid { grid-template-columns: 1fr 1fr; }
+    .lang-grid { grid-template-columns: 1fr 1fr; }
+    .edu-row { grid-template-columns: 1fr; }
+    section { padding: 4rem 1.5rem; }
+    footer { flex-direction: column; gap: 0.4rem; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .exp-grid, .sk-grid { grid-template-columns: 1fr; }
+    .hero-cards { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">OMAR OUAARAB</div>
+  <ul class="nav-links">
+    <li><a href="javascript:void(0)" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Über mich</a></li>
+    <li><a href="javascript:void(0)" onclick="document.getElementById('experience').scrollIntoView({behavior:'smooth'})">Erfahrung</a></li>
+    <li><a href="javascript:void(0)" onclick="document.getElementById('skills').scrollIntoView({behavior:'smooth'})">Kompetenzen</a></li>
+    <li><a href="javascript:void(0)" onclick="document.getElementById('education').scrollIntoView({behavior:'smooth'})">Bildung</a></li>
+    <li><a href="javascript:void(0)" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Kontakt</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-text">
+    <div class="eyebrow">Kfz-Mechatroniker · Casablanca, Marokko</div>
+    <h1>OMAR<br><span class="hollow">OUAARAB</span></h1>
+    <p class="hero-desc">Fachtechniker für Diagnose und Fahrzeugelektronik – spezialisiert auf OBD-II-Diagnostik, Fahrzeugelektrik und mechanische Instandhaltung. WorldSkills-Teilnehmer auf Regionalebene.</p>
+    <a href="javascript:void(0)" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" class="cta">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Kontakt aufnehmen
+    </a>
+  </div>
+  <div class="hero-cards">
+    <div class="hcard fu"><div class="hnum">5+</div><div class="hlbl">Monate Praktika</div></div>
+    <div class="hcard fu"><div class="hnum">2</div><div class="hlbl">Werkstätten</div></div>
+    <div class="hcard fu"><div class="hnum">4</div><div class="hlbl">Sprachen</div></div>
+    <div class="hcard fu"><div class="hnum">B1/B2</div><div class="hlbl">Deutsch-Niveau</div></div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ÜBER MICH -->
+<section id="about">
+  <div class="slabel">Persönliches</div>
+  <h2>ÜBER MICH</h2>
+  <div class="about-grid">
+    <div>
+      <div class="about-name">OMAR<br><span class="hw">OUAARAB</span></div>
+      <p class="about-bio">
+        Ich bin <strong>OMAR OUAARAB</strong>, geboren am <strong>23. September 2005</strong> in Casablanca, Marokko. Nach meinem <strong>Abitur 2023</strong> im Schwerpunkt Experimentelle Naturwissenschaften habe ich eine zweijährige Ausbildung zum <strong>Fachtechniker für Diagnose und Fahrzeugelektronik</strong> absolviert, die ich <strong>2025</strong> erfolgreich abgeschlossen habe.
+      </p>
+      <p class="about-bio">
+        Mein Herz schlägt für Autos, Motoren und alles, was unter der Haube passiert. Ich möchte meine Fähigkeiten als Kfz-Mechatroniker in <strong>Deutschland</strong> weiterentwickeln – einem Land, das weltweit für seine starke Automobilindustrie und seine hohen Qualitätsstandards bekannt ist. Deshalb suche ich eine <strong>Ausbildung als Kfz-Mechatroniker in Deutschland</strong>, um mein Wissen auf höchstem Niveau zu vertiefen und von den Besten der Branche zu lernen.
+      </p>
+      <div class="stren-title">PERSÖNLICHE STÄRKEN</div>
+      <ul class="stren-ul">
+        <li>Selbstständiges Arbeiten – technische Probleme eigenverantwortlich lösen</li>
+        <li>Teamarbeit – zuverlässig im Team, Kollegen aktiv unterstützen</li>
+        <li>Stressresistenz – auch unter Zeitdruck den Überblick behalten</li>
+        <li>Lernbereitschaft – neue Techniken und Werkzeuge schnell aneignen</li>
+        <li>Sorgfalt – präzise und qualitätsbewusst bei jeder Aufgabe</li>
+      </ul>
+    </div>
+    <div class="fact-list">
+      <div class="fact-row"><div class="fkey">Name</div><div class="fval">OMAR OUAARAB</div></div>
+      <div class="fact-row"><div class="fkey">Geburtsdatum</div><div class="fval">23. September 2005</div></div>
+      <div class="fact-row"><div class="fkey">Geburtsort</div><div class="fval">Casablanca, Marokko</div></div>
+      <div class="fact-row"><div class="fkey">Abitur</div><div class="fval">2023 – Experimentelle Naturwissenschaften (Physik)</div></div>
+      <div class="fact-row"><div class="fkey">Ausbildung</div><div class="fval">2025 – Fachtechniker Diagnose &amp; Fahrzeugelektronik</div></div>
+      <div class="fact-row"><div class="fkey">Führerschein</div><div class="fval">Klasse B</div></div>
+      <div class="fact-row"><div class="fkey">Ziel</div><div class="fval">Ausbildung als Kfz-Mechatroniker in Deutschland</div></div>
+      <div class="fact-row"><div class="fkey">Interessen</div><div class="fval">Autos & Technik, Sport, Sprachen, Reisen</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="slabel">Berufliche Erfahrung</div>
+  <h2>PRAKTIKA</h2>
+  <div class="exp-grid">
+    <div class="exp-card fu">
+      <div class="eco">AWTWIN PERFORMANCE</div>
+      <div class="erole">Fahrzeugdiagnose &amp; Fahrzeugelektronik</div>
+      <div class="edate">DEZ 2023 · FEB 2024 · CASABLANCA</div>
+      <div class="stag">Schnellservice</div>
+      <ul class="eul">
+        <li>Reifenwechsel, Druckkontrolle &amp; Zustandsbeurteilung</li>
+        <li>Öl- und Filterwechsel nach Herstellervorgaben</li>
+        <li>Batterietest: Kapazität, Ladezustand &amp; Startleistung</li>
+        <li>Bremsflüssigkeit, Kühlmittel &amp; Scheibenwischerwasser prüfen</li>
+      </ul>
+      <div class="stag">Mechanischer Service</div>
+      <ul class="eul">
+        <li>Lenkgetriebe (Zahnstangenlenkung) prüfen &amp; tauschen</li>
+        <li>Zylinderkopf demontieren &amp; Dichtheitsprüfung</li>
+        <li>Zahnriemen, Wasserpumpe &amp; Ventilsteuerung</li>
+        <li>Nockenwelle, Spannrollen &amp; Wellendichtungen</li>
+        <li>Bremsscheiben &amp; Bremsbeläge prüfen und ersetzen</li>
+      </ul>
+      <div class="stag">Elektrischer Service</div>
+      <ul class="eul">
+        <li>OBD-II: Fehlercodes auslesen, analysieren &amp; löschen</li>
+        <li>Beleuchtung, Sicherungen, Relais &amp; Sensoren prüfen</li>
+        <li>Lichtmaschine &amp; Anlasser überprüfen und tauschen</li>
+        <li>Fahrzeugverkabelung &amp; Steckverbindungen</li>
+      </ul>
+    </div>
+    <div class="exp-card fu" style="transition-delay:.1s">
+      <div class="eco">VENTAG</div>
+      <div class="erole">Fahrzeugdiagnose &amp; Fahrzeugelektronik</div>
+      <div class="edate">NOV 2024 · JAN 2025 · MÄR 2025 · CASABLANCA</div>
+      <div class="stag">Schnellservice</div>
+      <ul class="eul">
+        <li>Öl-/Filterwechsel &amp; Betriebsflüssigkeiten prüfen</li>
+        <li>Reifenwechsel &amp; Auswuchten; Fahrwerk &amp; Bremsen</li>
+        <li>Sichtprüfung Unterseite: Achsen, Lager, Auspuffanlage</li>
+      </ul>
+      <div class="stag">Mechanischer Service</div>
+      <ul class="eul">
+        <li>Lenkgetriebe-Überprüfung und -Austausch</li>
+        <li>Zylinderkopf demontieren, prüfen &amp; montieren</li>
+        <li>Zahnriemen, Wasserpumpe, Nockenwelle &amp; Dichtungen</li>
+      </ul>
+      <div class="stag">Elektrischer Service</div>
+      <ul class="eul">
+        <li>Fehlerdiagnose mit OBD-Diagnosegeräten</li>
+        <li>Lichtmaschine &amp; Anlasser prüfen und tauschen</li>
+        <li>Fahrzeugverkabelung &amp; Steckverbindungen prüfen</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="slabel">Fachkenntnisse</div>
+  <h2>KOMPETENZEN</h2>
+  <div class="sk-grid">
+    <div class="skb fu">
+      <svg class="skico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.22 4.22l2.12 2.12m11.32 11.32 2.12 2.12M4.22 19.78l2.12-2.12m11.32-11.32 2.12-2.12"/></svg>
+      <div class="skt">MOTORTECHNIK</div>
+      <div class="tags"><span class="tag">Zylinderkopf</span><span class="tag">Nockenwelle</span><span class="tag">Zahnriemen</span><span class="tag">Wasserpumpe</span><span class="tag">Ventilsteuerung</span></div>
+    </div>
+    <div class="skb fu" style="transition-delay:.06s">
+      <svg class="skico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
+      <div class="skt">FAHRWERK &amp; BREMSEN</div>
+      <div class="tags"><span class="tag">Lenkgetriebe</span><span class="tag">Bremsanlage</span><span class="tag">Achsprüfung</span><span class="tag">Fahrwerk</span></div>
+    </div>
+    <div class="skb fu" style="transition-delay:.12s">
+      <svg class="skico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+      <div class="skt">FAHRZEUGDIAGNOSE</div>
+      <div class="tags"><span class="tag">OBD-II</span><span class="tag">Fehlercode-Analyse</span><span class="tag">Diagnosetools</span><span class="tag">Prüfberichte</span></div>
+    </div>
+    <div class="skb fu" style="transition-delay:.18s">
+      <svg class="skico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      <div class="skt">FAHRZEUGELEKTRIK</div>
+      <div class="tags"><span class="tag">Lichtmaschine</span><span class="tag">Anlasser</span><span class="tag">Sensoren</span><span class="tag">Sicherungen</span><span class="tag">Verkabelung</span></div>
+    </div>
+    <div class="skb fu" style="transition-delay:.24s">
+      <svg class="skico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <div class="skt">SCHNELLSERVICE</div>
+      <div class="tags"><span class="tag">Öl-/Filterwechsel</span><span class="tag">Reifenservice</span><span class="tag">Batterietest</span><span class="tag">Flüssigkeiten</span></div>
+    </div>
+    <div class="skb fu" style="transition-delay:.30s">
+      <svg class="skico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      <div class="skt">SOFTWARE &amp; TOOLS</div>
+      <div class="tags"><span class="tag">OBD-Software</span><span class="tag">Herstellerdiagnose</span><span class="tag">Messuhr</span><span class="tag">Mikrometer</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="slabel">Bildungsweg</div>
+  <h2>AUSBILDUNG</h2>
+  <div class="edu-list">
+    <div class="edu-row fu">
+      <div><div class="ewhen">Sep 2023 – Jun 2025</div><div class="ewhere">ISTA-IE, Casablanca</div></div>
+      <div>
+        <div class="edeg">FACHTECHNIKER FÜR DIAGNOSE UND FAHRZEUGELEKTRONIK</div>
+        <div class="edesc">Institut Spécialisé de Technologie Appliquée Inter-Entreprises – Spezialisierung auf Fahrzeugdiagnose, elektronische Systeme und Kfz-Mechatronik.</div>
+      </div>
+    </div>
+    <div class="edu-row fu" style="transition-delay:.1s">
+      <div><div class="ewhen">Sep 2022 – Jun 2023</div><div class="ewhere">El-Bouhtouri-Gymnasium, Casablanca</div></div>
+      <div>
+        <div class="edeg">ABITUR – EXPERIMENTELLE NATURWISSENSCHAFTEN</div>
+        <div class="edesc">Schwerpunkt Physik. Solide naturwissenschaftliche Grundlage und analytisches Denken.</div>
+      </div>
+    </div>
+    <div class="edu-row fu" style="transition-delay:.2s">
+      <div><div class="ewhen">Jul – Sep 2019</div><div class="ewhere">Atlantique Zentrum, Casablanca</div></div>
+      <div>
+        <div class="edeg">REPARATUR VON MOBILTELEFONEN</div>
+        <div class="edesc">Technische Ausbildung in Elektronik-Diagnose und Mobilgerätewartung.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- WORLDSKILLS -->
+<section id="worldskills">
+  <div class="slabel">Wettbewerb &amp; Weiterbildung</div>
+  <h2>WORLDSKILLS</h2>
+  <div class="ws-banner fu">
+    <div class="wsmed">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.5">
+      <path d="M6 9H4a2 2 0 0 0-2 2v1a4 4 0 0 0 4 4h.5M18 9h2a2 2 0 0 1 2 2v1a4 4 0 0 1-4 4h-.5"/>
+      <path d="M6 3h12v10a6 6 0 0 1-12 0V3z"/>
+      <path d="M9 21h6M12 17v4"/>
+    </svg>
+  </div>
+    <div>
+      <div class="wsttl">WORLDSKILLS – KFZ-MECHATRONIK</div>
+      <div class="wssub">Qualifikation bis zur Regionalrunde · ISTA-IE El Hank, Casablanca · August 2025</div>
+    </div>
+  </div>
+  <div class="ws-cols fu">
+    <div class="wscol">
+      <div class="wsct">MECHANIK</div>
+      <ul class="wsul">
+        <li>Fehlerfreie Montage und Demontage von Fahrzeugkomponenten</li>
+        <li>Bremsscheibenschlag mit Messuhr überprüfen</li>
+        <li>Planheit mit Lineal und Lehren prüfen</li>
+        <li>Ventilführungen kontrollieren</li>
+        <li>Wandstärke mit Mikrometer messen</li>
+        <li>Nockenhöhe messen &amp; Axialspiel prüfen</li>
+        <li>Technische Dokumentation nach int. Qualitätsstandards</li>
+      </ul>
+    </div>
+    <div class="wscol">
+      <div class="wsct">ELEKTRIK &amp; DIAGNOSE</div>
+      <ul class="wsul">
+        <li>Präzise Fahrzeugdiagnose unter Zeitdruck</li>
+        <li>Systematische Fehlersuche an elektrischen Systemen</li>
+        <li>Überprüfung der Elektromotordrehung</li>
+        <li>Zahnradeingriff kontrollieren</li>
+        <li>Ladespannung messen</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- LANGUAGES -->
+<section id="languages">
+  <div class="slabel">Kommunikation</div>
+  <h2>SPRACHKENNTNISSE</h2>
+  <div class="lang-grid">
+    <div class="lcard fu">
+      <div class="lname">ARABISCH</div><div class="llvl">Muttersprache</div>
+      <div class="dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div></div>
+    </div>
+    <div class="lcard fu" style="animation-delay:.08s">
+      <div class="lname">DEUTSCH</div><div class="llvl">B1 / B2</div>
+      <div class="dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div>
+    </div>
+    <div class="lcard fu" style="animation-delay:.16s">
+      <div class="lname">FRANZÖSISCH</div><div class="llvl">Gutes Niveau</div>
+      <div class="dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div>
+    </div>
+    <div class="lcard fu" style="animation-delay:.24s">
+      <div class="lname">ENGLISCH</div><div class="llvl">Gutes Niveau</div>
+      <div class="dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="slabel">Kontakt</div>
+  <h2>KONTAKT</h2>
+  <div class="contact-wrap">
+    <div>
+      <div class="ctagline">OMAR OUAARAB –<br>Bereit für den<br>nächsten Schritt<br>in Deutschland.</div>
+      <p class="csub">OMAR OUAARAB sucht eine Ausbildungsstelle als Kfz-Mechatroniker in Deutschland. Ich freue mich über jede Anfrage – schreiben Sie mir gerne!</p>
+    </div>
+    <div class="citems">
+      <a class="crow" href="mailto:Ouaarabomar.de@gmail.com">
+        <span class="cico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+        <div><div class="ckey">E-Mail</div><div class="cval">Ouaarabomar.de@gmail.com</div></div>
+      </a>
+      <a class="crow" href="tel:+212617750231">
+        <span class="cico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+        <div><div class="ckey">Telefon</div><div class="cval">(+212) 617 750 231</div></div>
+      </a>
+      <div class="crow">
+        <span class="cico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <div><div class="ckey">Standort</div><div class="cval">Casablanca, Marokko</div></div>
+      </div>
+      <div class="crow">
+        <span class="cico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span>
+        <div><div class="ckey">Führerschein</div><div class="cval">Klasse B</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>OMAR OUAARAB · Kfz-Mechatroniker</span>
+  <span>© 2026 · Casablanca, Marokko</span>
+</footer>
+
+<script>
+  // Navigation handled via onclick smooth scroll
+</script>
